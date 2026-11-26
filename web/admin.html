@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><title>Админ-панель — KStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><span class="k">K</span>STORE</div>
+    <nav class="main-nav">
+      <a href="index.html">Магазин</a>
+      <a href="profile.html">Мои заказы</a>
+      <a href="admin.html">Админ-панель</a>
+    </nav>
+    <div class="header-actions">
+      <span class="auth-only" id="header-username"></span>
+      <button class="auth-only" id="logout-btn">Выход</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Админ-панель</h2>
+
+    <div class="admin-grid">
+      <div class="panel">
+        <h3>Создать пользователя</h3>
+        <div class="form-group">
+          <label>Логин</label>
+          <input id="new-username" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Пароль</label>
+          <input id="new-password" type="password" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label>Роль</label>
+          <select id="new-role">
+            <option value="false">Обычный пользователь</option>
+            <option value="true">Администратор</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" id="create-user" style="width:100%">Создать</button>
+      </div>
+
+      <div class="panel">
+        <h3>Отслеживание заказов</h3>
+        <p style="color:var(--dim);font-size:0.85rem;margin-bottom:1rem;">
+          Открыть окно отслеживания всех заказов и изменения их статусов.
+        </p>
+        <button class="btn btn-primary" id="open-orders" style="width:100%">Открыть окно заказов</button>
+      </div>
+    </div>
+
+    <h2 class="section-title">Пользователи</h2>
+    <div id="users-list"></div>
+  </main>
+
+  <!-- Окно отслеживания заказов -->
+  <div class="modal-overlay" id="orders-modal">
+    <div class="orders-window">
+      <button class="modal-close" id="close-orders">&times;</button>
+      <h2 style="margin-bottom:1.5rem;letter-spacing:0.15em;">Отслеживание заказов</h2>
+      <div id="orders-window-body"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

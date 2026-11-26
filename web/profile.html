@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><title>Мои заказы — KStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo"><span class="k">K</span>STORE</div>
+    <nav class="main-nav">
+      <a href="index.html">Магазин</a>
+      <a href="profile.html">Мои заказы</a>
+      <a href="admin.html" class="admin-only">Админ-панель</a>
+    </nav>
+    <div class="header-actions">
+      <span class="auth-only" id="header-username"></span>
+      <button class="auth-only" id="logout-btn">Выход</button>
+    </div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">Мои заказы</h2>
+    <div id="orders"></div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

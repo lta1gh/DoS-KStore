@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>KStore — японские ножи</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-shop">
+  <header class="site-header">
+    <div class="logo"><span class="k">K</span>STORE</div>
+    <nav class="main-nav">
+      <a href="index.html">Магазин</a>
+      <a href="profile.html" class="auth-only">Мои заказы</a>
+      <a href="admin.html" class="admin-only">Админ-панель</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-toggle" id="cart-open">Корзина <span id="cart-badge">0</span></button>
+      <a href="login.html" class="btn guest-only">Вход</a>
+      <span class="auth-only" id="header-username"></span>
+      <button class="auth-only" id="logout-btn">Выход</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Ножи <span>KStore</span></h1>
+    <p>Оружие и инструмент с характером</p>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Коллекция</h2>
+    <div id="products" class="grid"></div>
+  </main>
+
+  <!-- Корзина -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal">
+      <button class="modal-close" data-close>&times;</button>
+      <h2>Корзина</h2>
+      <div id="cart-body"></div>
+    </div>
+  </div>
+
+  <!-- Чекаут -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal">
+      <button class="modal-close" data-close>&times;</button>
+      <h2>Оформление заказа</h2>
+      <div class="form-group">
+        <label>Способ оплаты (в магазине)</label>
+        <select id="payment-method">
+          <option value="Cash">Наличные</option>
+          <option value="Card">Карта</option>
+        </select>
+      </div>
+      <p style="color:var(--dim);font-size:0.85rem;margin-bottom:1.5rem;">
+        Оплата производится в магазине. Заберите заказ по адресу: ул. Самурайская, 1.
+      </p>
+      <button class="btn btn-primary" id="confirm-checkout" style="width:100%;">Оформить заказ</button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
